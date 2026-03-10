@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banker's Algorithm Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>Banker's Algorithm Simulator</h1>
+      <p>Simulate deadlock avoidance by generating matrices and evaluating system safety.</p>
+    </header>
+
+    <section class="card">
+      <h2>Configuration</h2>
+      <div class="grid controls-grid">
+        <div class="field">
+          <label for="processCount">Number of Processes</label>
+          <input id="processCount" type="number" min="1" step="1" value="5" />
+        </div>
+        <div class="field">
+          <label for="resourceCount">Number of Resource Types</label>
+          <input id="resourceCount" type="number" min="1" step="1" value="3" />
+        </div>
+        <button id="generateTablesBtn" class="btn" type="button">Generate Tables</button>
+        <button id="loadSampleBtn" class="btn secondary" type="button">Load Sample Data</button>
+      </div>
+      <p class="hint">Tip: Enter total instances per resource, then fill Allocation and Maximum matrices.</p>
+    </section>
+
+    <section id="matrixSection" class="card hidden">
+      <h2>Matrix Input</h2>
+      <div id="totalContainer"></div>
+      <div id="allocationContainer"></div>
+      <div id="maximumContainer"></div>
+
+      <div class="action-row">
+        <button id="needBtn" class="btn secondary" type="button">Generate Need Matrix</button>
+        <button id="safeBtn" class="btn success" type="button">Find Safe Sequence</button>
+        <button id="resetBtn" class="btn danger" type="button">Reset</button>
+      </div>
+
+      <p id="errorMessage" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="requestSection" class="card hidden">
+      <h2>Optional Request Simulation</h2>
+      <div class="grid request-grid">
+        <div class="field">
+          <label for="requestProcess">Process</label>
+          <select id="requestProcess"></select>
+        </div>
+        <div id="requestVectorContainer"></div>
+      </div>
+      <button id="simulateRequestBtn" class="btn" type="button">Simulate Request</button>
+      <div id="requestResult" class="hint"></div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <h2>Results</h2>
+      <div id="availablePanel"></div>
+      <div id="needPanel"></div>
+      <div id="sequencePanel"></div>
+      <div id="statePanel"></div>
+      <div id="stepsPanel" class="steps"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
